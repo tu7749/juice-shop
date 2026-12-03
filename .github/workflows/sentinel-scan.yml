@@ -69,7 +69,8 @@ jobs:
       - name: ZAP Active Scan
         run: |
           mkdir -p zap-out && chmod 777 zap-out
-          docker run --rm --network host -v "$PWD/zap-out:/zap/wrk" \
+          docker run --rm --network host -e PYTHONUNBUFFERED=1 \
+            -v "$PWD/zap-out:/zap/wrk" \
             zaproxy/zap-stable zap-full-scan.py \
             -t http://localhost:3000 -j -J zap.json -m 10 -I
           test -s zap-out/zap.json
